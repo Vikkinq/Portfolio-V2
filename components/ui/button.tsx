@@ -1,13 +1,13 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonProps = ComponentPropsWithRef<"button"> & {
   variant?: "default" | "outline";
   size?: "default" | "sm";
 };
 
 const variants = {
   default: "bg-ink text-white hover:bg-ink/90",
-  outline: "border border-line bg-white text-ink hover:bg-soft",
+  outline: "border border-line bg-surface text-ink hover:bg-soft",
 };
 
 const sizes = {

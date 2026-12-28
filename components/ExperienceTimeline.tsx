@@ -21,7 +21,7 @@ export default function ExperienceTimeline() {
             <span
               aria-hidden="true"
               className={`absolute -left-[5px] top-1.5 size-[9px] rounded-full border sm:left-[calc(11.5rem-4px)] ${
-                current ? "border-accent bg-accent ring-4 ring-accent/15" : "border-muted bg-white"
+              current ? "border-accent bg-accent ring-4 ring-accent/15" : "border-muted bg-surface"
               }`}
             />
 
@@ -42,6 +42,7 @@ export default function ExperienceTimeline() {
               <div className="min-w-0">
                 <h3 className="font-bold leading-6 tracking-[-0.015em]">{experience.role}</h3>
                 <p className="mt-0.5 text-sm text-muted">{experience.company}</p>
+                {experience.note && <p className="mt-2 text-sm leading-6">{experience.note}</p>}
               </div>
               <span className="shrink-0 rounded  px-2 py-0.5 text-xs text-muted">{experience.employmentType}</span>
             </div>

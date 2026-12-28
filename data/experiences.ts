@@ -1,6 +1,8 @@
 export type Experience = {
   company: string;
   role: string;
+  note?: string;
+  tech?: string[];
   employmentType: string;
   startDate: string;
   endDate: string | null;

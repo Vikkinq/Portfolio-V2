@@ -1,23 +1,78 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --theme-ink: #202326;
+  --theme-muted: #687078;
+  --theme-line: #e8eaec;
+  --theme-soft: #f7f8f8;
+  --theme-surface: #ffffff;
+  --theme-page: #ffffff;
+  --theme-accent: #3157d5;
+  --theme-shadow: #00000009;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-ink: #ededf0;
+  --theme-muted: #a5a5ad;
+  --theme-line: #2b2b30;
+  --theme-soft: #1b1b1e;
+  --theme-surface: #141416;
+  --theme-page: #0e0e10;
+  --theme-accent: #9baaff;
+  --theme-shadow: #00000045;
+}
+
 @theme {
-  --color-ink: #202326;
-  --color-muted: #687078;
-  --color-line: #e8eaec;
-  --color-soft: #f7f8f8;
-  --color-accent: #3157d5;
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-line: var(--theme-line);
+  --color-soft: var(--theme-soft);
+  --color-surface: var(--theme-surface);
+  --color-accent: var(--theme-accent);
 }
 
 @layer base {
-  html {
-    color-scheme: light;
-  }
-
   body {
-    @apply m-0 bg-white font-sans leading-[1.65] text-ink antialiased;
+    @apply m-0 font-sans leading-[1.65] antialiased;
+    background-color: var(--theme-page);
+    color: var(--theme-ink);
   }
 
   a:focus-visible {
     @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+html[data-theme-transition] body,
+html[data-theme-transition] body :not([data-theme-motion]):not([data-theme-motion] *) {
+  transition-property: color, background-color, border-color, outline-color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+html[data-theme-transition] .theme-icon {
+  transition: opacity 200ms ease;
+}
+
+html:not([data-theme="dark"]) .theme-icon-moon,
+html[data-theme="dark"] .theme-icon-sun {
+  opacity: 1;
+}
+
+html:not([data-theme="dark"]) .theme-icon-sun,
+html[data-theme="dark"] .theme-icon-moon {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-transition] body,
+  html[data-theme-transition] body :not([data-theme-motion]):not([data-theme-motion] *) {
+    transition-duration: 0ms;
+  }
+
+  html[data-theme-transition] .theme-icon {
+    transition-duration: 0ms;
   }
 }

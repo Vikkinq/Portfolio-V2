@@ -6,7 +6,7 @@ import { certifications } from "@/data/certifications";
 const tilts = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2"];
 
 const card =
-  "group relative flex h-full flex-col rounded-xl bg-white p-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.07)] transition duration-200 ease-out motion-reduce:transition-none";
+  "group relative flex h-full flex-col rounded-xl bg-surface p-1.5 shadow-[0_6px_20px_var(--theme-shadow)] transition duration-200 ease-out motion-reduce:transition-none";
 const pop =
   "hover:z-10 hover:-translate-y-1.5 hover:rotate-0 hover:scale-105 hover:shadow-[0_18px_34px_rgba(0,0,0,0.16)]";
 const focus =
@@ -20,8 +20,8 @@ export default function CertificationList() {
         const classes = `${card} ${tilts[index % tilts.length]} ${pop} ${url ? focus : ""}`;
 
         const content = (
-          <span className="flex flex-1 flex-col items-center rounded-lg border border-line px-3 py-4 text-center">
-            <span className="grid size-11 place-items-center rounded-lg border border-line bg-white">
+          <span className="flex flex-1 flex-col items-center rounded-lg border border-line bg-surface px-3 py-4 text-center">
+            <span className="grid size-11 place-items-center rounded-lg border border-line bg-surface">
               {certification.logo ? (
                 <Image src={certification.logo} alt="" width={24} height={24} className="size-6 object-contain" />
               ) : (
@@ -30,9 +30,12 @@ export default function CertificationList() {
             </span>
             <span className="mt-3 text-balance text-sm font-bold leading-5">{certification.name}</span>
             <span className="mt-1.5 font-mono text-[11px] uppercase text-muted">{certification.issuer}</span>
+            {certification.sample && <span className="mt-2 text-xs text-muted">Sample certification</span>}
             {url && (
               <span className="mt-auto pt-5 font-mono text-[11px] uppercase tracking-widest text-muted group-hover:text-ink group-focus-visible:text-ink">
-                <span className="inline-flex items-center gap-1">Verify <ArrowUpRight className="size-3" aria-hidden="true" /></span>
+                <span className="inline-flex items-center gap-1">
+                  Verify <ArrowUpRight className="size-3" aria-hidden="true" />
+                </span>
               </span>
             )}
           </span>
