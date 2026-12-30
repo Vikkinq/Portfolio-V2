@@ -18,19 +18,21 @@ const social = `inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs f
 
 export default function Header() {
   return (
-    <header className="relative mx-auto w-full max-w-[720px] py-10 sm:py-16">
+    <header className="relative mx-auto flex min-h-[100svh] w-full max-w-[720px] items-center py-16">
       <ThemeToggle />
 
-      <div className="grid gap-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:gap-12">
-        <div className="relative size-28 overflow-hidden rounded-2xl bg-soft sm:aspect-[4/5] sm:size-auto">
-          <Image
-            src={profile.photo}
-            alt={`Portrait of ${profile.name}`}
-            fill
-            preload
-            sizes="(min-width: 640px) 220px, 112px"
-            className="object-cover object-top"
-          />
+      <div className="mx-auto grid w-full max-w-[640px] justify-items-center gap-6 text-center sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:justify-items-stretch sm:gap-10 sm:text-left">
+        <div className="relative isolate size-28 after:pointer-events-none after:absolute after:inset-0 after:z-0 after:translate-x-[6px] after:translate-y-[6px] after:rounded-2xl after:border after:border-line after:content-[''] sm:aspect-[4/5] sm:size-auto sm:after:translate-x-[10px] sm:after:translate-y-[10px]">
+          <div className="relative z-10 size-full overflow-hidden rounded-2xl bg-soft">
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              fill
+              preload
+              sizes="(min-width: 640px) 220px, 112px"
+              className="object-cover object-top"
+            />
+          </div>
         </div>
 
         {/* Right column: introduction and CV actions */}
@@ -39,9 +41,9 @@ export default function Header() {
           <h1 className="mt-3 text-balance text-4xl font-bold leading-[1.1] tracking-[-0.04em] sm:text-5xl">
             {profile.name}
           </h1>
-          <p className="mt-4 max-w-prose text-[15px] leading-7 text-muted">{profile.summary}</p>
+          <p className="mx-auto mt-4 max-w-prose text-[15px] leading-7 text-muted sm:mx-0">{profile.summary}</p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
             <a className={button} href={profile.cv} target="_blank" rel="noreferrer">
               <FileText className="size-4" aria-hidden="true" /> View CV
             </a>

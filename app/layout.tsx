@@ -15,7 +15,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className="corner-dots" aria-hidden="true">
+          <span className="corner-dots__grid corner-dots__grid--top-left" />
+          <span className="corner-dots__grid corner-dots__grid--top-right" />
+          <span className="corner-dots__grid corner-dots__grid--bottom-left" />
+          <span className="corner-dots__grid corner-dots__grid--bottom-right" />
+        </div>
+        <div className="relative z-10">{children}</div>
+      </body>
     </html>
   );
 }

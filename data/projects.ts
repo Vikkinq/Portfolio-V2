@@ -7,9 +7,11 @@ export type ProjectLink = {
 };
 
 export type Project = {
+  slug?: string;
   name: string;
   description: string;
   tech: string[];
+  screenshots?: ProjectScreenshot[];
   image?: string;
   imageAlt?: string;
   contribution?: string;
@@ -17,14 +19,27 @@ export type Project = {
   links: [ProjectLink, ...ProjectLink[]];
 };
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+};
+
+export function getProjectScreenshots(project: Project): ProjectScreenshot[] {
+  if (project.screenshots?.length) return project.screenshots;
+  if (project.image) return [{ src: project.image, alt: project.imageAlt ?? `${project.name} screenshot` }];
+  return [];
+}
+
 // Only include selected projects here. Add screenshots and contribution notes when verified.
 export const featuredProjects: Project[] = [
   {
     name: "MPOS",
-    image: "/images/projects/mpos-salesfront.png",
-    imageAlt: "MPOS point-of-sale checkout screen.",
+    slug: "mpos",
+    screenshots: [{ src: "/images/projects/mpos-salesfront.png", alt: "MPOS point-of-sale checkout screen." }],
     description:
       "A multi-tenant SaaS point-of-sale platform for MECS Software Solutions Inc., with a separate database per tenant, subscription plans and add-ons, plan-based permissions, and multi-branch support.",
+    contribution:
+      "Moved onto MPOS and independently learned how to structure the multi-tenant SaaS platform with a separate database for each tenant.",
     tech: ["Laravel", "Vue.js", "Inertia.js", "MySQL", "PrimeVue", "ShadCN", "Stancl Tenancy"],
     links: [
       {
@@ -36,11 +51,12 @@ export const featuredProjects: Project[] = [
   },
   {
     name: "IrriGaia",
+    slug: "irrigia",
     description:
       "A research-based IoT system that uses a connected robot to compare mist and drip irrigation, backed by a full-stack web application deployed on AWS Lightsail.",
     tech: ["HTML5", "JavaScript", "PHP", "AWS Lightsail", "CSS3", "IoT", "Robotics", "Arduino IDE"],
     links: [
-      { label: "Explore the research", href: "#research" },
+      { label: "Explore the research", href: "/#publications" },
       {
         label: "Read conference paper",
         href: irriGaia.paperUrl,

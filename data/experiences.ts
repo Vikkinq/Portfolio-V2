@@ -1,8 +1,7 @@
 export type Experience = {
   company: string;
   role: string;
-  note?: string;
-  tech?: string[];
+  details?: string[];
   employmentType: string;
   startDate: string;
   endDate: string | null;
@@ -16,6 +15,13 @@ export const experiences: Experience[] = [
     employmentType: "Full-time",
     startDate: "2026-02",
     endDate: null,
+    details: [
+      "Built the SaaS Central app: SSO, Super Admin Dashboard, tenants, users, plans, subscriptions, billing, payments, audit logs, and system settings.",
+      "Added tenant oversight tools, including activity monitoring, administrative controls, and impersonation.",
+      "Converted an existing Queuing Management System to multi-tenancy as my first project, handling R&D, system design, and the choice of Stancl Tenancy.",
+      "Perform QA before each tenancy integration, track bugs in GitHub Issues, and document the architecture, using Laravel, Vue 3, and Inertia.js.",
+      "Transformed MPOS, a point-of-sale system, into a multi-tenant SaaS platform that now serves 3 paying tenants on monthly subscriptions.",
+    ],
   },
   {
     company: "Freelancing",
@@ -23,6 +29,11 @@ export const experiences: Experience[] = [
     employmentType: "Part-time",
     startDate: "2025-07",
     endDate: "2026-01",
+    details: [
+      "Designed and built two record management systems for two clients' project defenses using React and Firebase.",
+      "Developed one system for Ivisan National High School, which passed its defense with no revisions, and another aimed at helping a local government unit (LGU) in Panay organize and manage its records.",
+      "Handled development end to end for both projects, from initial setup to defense-ready system.",
+    ],
   },
   {
     company: "Experts Academy Inc.",
@@ -30,6 +41,11 @@ export const experiences: Experience[] = [
     employmentType: "Internship",
     startDate: "2024-06",
     endDate: "2024-08",
+    details: [
+      "Assisted in configuring Cisco routers, switches, and VLANs using PuTTY.",
+      "Performed basic configuration and troubleshooting of Cisco networking devices.",
+      "Collaborated with Technical Support Engineers to deliver CCNA-aligned technical instruction to Armed Forces of the Philippines trainees.",
+    ],
   },
 ];
 
@@ -43,17 +59,4 @@ function formatMonth(value: string) {
 export function formatExperiencePeriod(experience: Experience) {
   const { startDate, endDate } = experience;
   return `${formatMonth(startDate)} – ${endDate ? formatMonth(endDate) : "Present"}`;
-}
-
-export function formatExperienceDuration(startDate: string, asOf: Date) {
-  const [year, month] = startDate.split("-").map(Number);
-  const elapsedMonths = Math.max(0, (asOf.getUTCFullYear() - year) * 12 + asOf.getUTCMonth() + 1 - month);
-  const years = Math.floor(elapsedMonths / 12);
-  const remainingMonths = elapsedMonths % 12;
-  const parts = [
-    years ? `${years} ${years === 1 ? "yr" : "yrs"}` : null,
-    remainingMonths ? `${remainingMonths} ${remainingMonths === 1 ? "mo" : "mos"}` : null,
-  ].filter(Boolean);
-
-  return parts.join(" ") || "Less than a month";
 }

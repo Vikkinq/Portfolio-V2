@@ -1,16 +1,17 @@
 import Image from "next/image";
-import type { Project } from "@/data/projects";
+import { getProjectScreenshots, type Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const hidden = project.tech.length - 4;
+  const cover = getProjectScreenshots(project)[0];
 
   return (
     <article className="flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_6px_24px_var(--theme-shadow)] [overflow-wrap:anywhere] sm:p-6">
-      {project.image && (
+      {cover && (
         <div className="relative mb-4 aspect-[16/10] max-h-52 w-full overflow-hidden rounded-lg bg-soft">
           <Image
-            src={project.image}
-            alt={project.imageAlt ?? ""}
+            src={cover.src}
+            alt={cover.alt}
             fill
             sizes="(max-width: 767px) 90vw, (max-width: 1200px) 40vw, 360px"
             className="object-contain"

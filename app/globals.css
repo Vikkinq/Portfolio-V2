@@ -10,6 +10,7 @@
   --theme-page: #ffffff;
   --theme-accent: #3157d5;
   --theme-shadow: #00000009;
+  --theme-dot: rgb(32 35 38 / 14%);
 }
 
 html[data-theme="dark"] {
@@ -22,6 +23,7 @@ html[data-theme="dark"] {
   --theme-page: #0e0e10;
   --theme-accent: #9baaff;
   --theme-shadow: #00000045;
+  --theme-dot: rgb(237 237 240 / 16%);
 }
 
 @theme {
@@ -74,5 +76,128 @@ html[data-theme="dark"] .theme-icon-moon {
 
   html[data-theme-transition] .theme-icon {
     transition-duration: 0ms;
+  }
+}
+
+/* Fixed corner dot grids sit behind page content and outside page motion. */
+.corner-dots {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.corner-dots__grid {
+  position: absolute;
+  background-image: radial-gradient(circle, var(--theme-dot) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.corner-dots__grid--top-right {
+  top: 0;
+  right: 0;
+  width: min(40vw, 500px);
+  height: min(52vh, 480px);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 76%);
+}
+
+.corner-dots__grid--bottom-left {
+  bottom: 0;
+  left: 0;
+  width: min(38vw, 470px);
+  height: min(48vh, 440px);
+  mask-image: radial-gradient(ellipse at 0% 100%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 0% 100%, #000 0%, transparent 76%);
+}
+
+.corner-dots__grid--top-left {
+  top: 0;
+  left: 0;
+  width: min(22vw, 270px);
+  height: min(28vh, 240px);
+  opacity: 0.58;
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at 0% 0%, #000 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse at 0% 0%, #000 0%, transparent 74%);
+}
+
+.corner-dots__grid--bottom-right {
+  right: 0;
+  bottom: 0;
+  width: min(22vw, 270px);
+  height: min(28vh, 240px);
+  opacity: 0.58;
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at 100% 100%, #000 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse at 100% 100%, #000 0%, transparent 74%);
+}
+
+@media (max-width: 640px) {
+  .corner-dots__grid--top-right,
+  .corner-dots__grid--bottom-left {
+    width: 190px;
+    height: 190px;
+    opacity: 0.68;
+    background-size: 17px 17px;
+  }
+
+  .corner-dots__grid--top-left,
+  .corner-dots__grid--bottom-right {
+    width: 130px;
+    height: 130px;
+    opacity: 0.34;
+    background-size: 19px 19px;
+  }
+}
+
+/* Page entrance and scroll reveal tuning */
+:root {
+  --scroll-reveal-duration: 450ms;
+  --scroll-reveal-easing: cubic-bezier(0.2, 0.65, 0.25, 1);
+  --scroll-reveal-opacity: 0;
+  --scroll-reveal-offset: 16px;
+}
+
+.page-enter {
+  animation: page-enter 250ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-reveal {
+  opacity: var(--scroll-reveal-opacity);
+  transform: translateY(var(--scroll-reveal-offset));
+  transition-property: opacity, transform;
+  transition-duration: var(--scroll-reveal-duration);
+  transition-timing-function: var(--scroll-reveal-easing);
+}
+
+.scroll-reveal.scroll-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
